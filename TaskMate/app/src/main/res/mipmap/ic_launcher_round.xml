@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fallback round launcher icon for API < 26. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#4F46E5"
+        android:pathData="M54,0C24.18,0 0,24.18 0,54s24.18,54 54,54 54,-24.18 54,-54S83.82,0 54,0z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,66.5l-12,-12l-5.7,5.7l17.7,17.7l34,-34l-5.7,-5.7z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,40m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+</vector>

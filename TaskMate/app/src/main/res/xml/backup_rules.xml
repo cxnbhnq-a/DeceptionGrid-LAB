@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!--
+       Sample backup rules; customize as needed.
+       TaskMate stores its data in Firebase, so there is no local data to back up here.
+    -->
+</full-backup-content>

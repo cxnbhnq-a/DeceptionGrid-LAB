@@ -1,0 +1,59 @@
+rules_version = '2';
+
+// TaskMate Firestore security rules.
+// Deploy with:  firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- users collection ----
+    // A user document id MUST equal the user's UID, so each user can only ever
+    // read or write their own profile document.
+    match /users/{userId} {
+      allow read: if isSignedIn() && request.auth.uid == userId;
+
+      // On create, the document id must match the UID and the stored uid field
+      // must also match. Passwords are never stored here.
+      allow create: if isSignedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == userId;
+
+      allow update: if isSignedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == userId;
+
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // ---- tasks collection ----
+    match /tasks/{taskId} {
+      // Read/update/delete only tasks you own.
+      allow read, delete: if isSignedIn()
+                          && resource.data.userId == request.auth.uid;
+
+      // Create only if the new task is owned by you and passes data validation.
+      allow create: if isSignedIn()
+                    && request.resource.data.userId == request.auth.uid
+                    && isValidTask(request.resource.data);
+
+      // Update only your own task; the owner can never be reassigned and the
+      // updated data must remain valid.
+      allow update: if isSignedIn()
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == request.auth.uid
+                    && isValidTask(request.resource.data);
+    }
+  }
+
+  function isSignedIn() {
+    return request.auth != null;
+  }
+
+  // Validates required fields and the allowed enum values for priority/status.
+  function isValidTask(data) {
+    return data.title is string && data.title.size() > 0
+        && data.subject is string && data.subject.size() > 0
+        && data.deadline is string && data.deadline.size() > 0
+        && data.priority in ['Rendah', 'Sedang', 'Tinggi']
+        && data.status in ['Belum Dikerjakan', 'Sedang Dikerjakan', 'Selesai'];
+  }
+}

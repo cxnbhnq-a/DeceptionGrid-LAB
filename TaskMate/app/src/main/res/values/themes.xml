@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Base theme for the app. The visual styling is driven by Jetpack Compose
+        (see ui/theme), so this XML theme only needs to provide a no-action-bar shell.
+    -->
+    <style name="Theme.TaskMate" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

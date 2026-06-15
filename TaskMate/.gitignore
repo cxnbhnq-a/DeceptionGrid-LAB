@@ -1,0 +1,14 @@
+*.iml
+.gradle/
+/local.properties
+/.idea
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Firebase config is per-developer / per-project and must NOT be committed.
+# Each developer adds their own app/google-services.json (see README_TASKMATE.md).
+app/google-services.json
